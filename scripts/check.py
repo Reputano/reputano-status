@@ -35,6 +35,31 @@ def tls_days(host):
         return None
 
 
+def up(o):
+    return bool(o) and o.get("http_status") is not None and 200 <= o["http_status"] < 400
+
+
+def overall(d):
+    """ok / warn / bad. Samma regler som sidan visar för varje kontroll."""
+    h, t = d["health"], d["tls_days_left"]
+    if not up(d["site"]) or not up(d["app"]) or (not h["ok"] and not h.get("late_jobs")) \
+            or t is None or t < 7:
+        return "bad"
+    if h.get("late_jobs") or h.get("sms_stopped") or t < 14:
+        return "warn"
+    return "ok"
+
+
+def append_history(d, keep=120):
+    """En rad per mätning (4 per dygn, 120 = 30 dagar). Bara tid och resultat."""
+    try:
+        hist = json.load(open("data/history.json"))
+    except Exception:
+        hist = []
+    hist.append({"t": d["generated_at"], "s": d["overall"]})
+    json.dump(hist[-keep:], open("data/history.json", "w"), ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     out = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "check_interval_hours": 6, "source": "scripts/check.py"}
@@ -53,7 +78,9 @@ def main():
         health["error"] = "svaret gick inte att läsa"
     out["health"] = health
     out["tls_days_left"] = tls_days("reputano.se")
+    out["overall"] = overall(out)
     json.dump(out, open("data/status.json", "w"), indent=2, ensure_ascii=False)
+    append_history(out)
     print(json.dumps(out, ensure_ascii=False))
 
 

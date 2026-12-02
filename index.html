@@ -5,138 +5,263 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Systemstatus – Reputano</title>
-<link rel="icon" href="https://reputano.se/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:#fff; --surface:#fff; --ink:oklch(0.2453 0.0254 227.5); --muted:oklch(0.51 0.0283 221.87);
-    --line:oklch(0.9146 0.0026 228.79); --primary:oklch(0.5223 0.0894 184.71);
-    --ok:#1e7a4d; --ok-bg:#e7f3ec; --warn:#96690f; --warn-bg:#fbf1dc; --bad:#b3261e; --bad-bg:#fbe6e4;
+    --cream:#faf8f4; --bg:#fff; --surface:#fff; --ink:#14262d; --ink-soft:#3b4f56; --muted:#5f7279;
+    --line:#e7e5df; --primary:#0d7a70; --primary-soft:#e3f1ef; --navy:#10222a;
+    --ok:#0d7a70; --ok-bg:#e3f1ef; --warn:#a56a0a; --warn-bg:#fbf0d9; --bad:#b3261e; --bad-bg:#fbe6e4;
+    --na:#d9d7d0; --radius:14px;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#12181b; --surface:#1a2226; --ink:#e8eef0; --muted:#9db0b6; --line:#2a363b;
-      --primary:#5fb3a8; --ok:#6fd0a0; --ok-bg:#16301f; --warn:#e8b95a; --warn-bg:#33290f; --bad:#ff8a80; --bad-bg:#3a1714; }
+    :root { --cream:#162328; --bg:#10191d; --surface:#1a272c; --ink:#eaf1f2; --ink-soft:#c3d1d4; --muted:#93a8ad;
+      --line:#2b3b41; --primary:#4fc3b4; --primary-soft:#173a37; --navy:#0b1317;
+      --ok:#4fc3b4; --ok-bg:#173a37; --warn:#eab75a; --warn-bg:#35290f; --bad:#ff8f86; --bad-bg:#3b1815; --na:#2f4046; }
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:var(--primary); }
-  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
-  header { border-bottom:1px solid var(--line); background:var(--surface); }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; height:64px; gap:12px; }
-  .brand { font:600 1.25rem "Familjen Grotesk",sans-serif; text-decoration:none; color:var(--ink); }
-  .kicker { font:500 .72rem "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); margin:0 0 .5rem; }
-  h1 { font:600 clamp(1.8rem,5vw,2.8rem)/1.1 "Familjen Grotesk",sans-serif; margin:0 0 .75rem; }
-  h2 { font:600 1.2rem "Familjen Grotesk",sans-serif; margin:0 0 .75rem; }
-  .hero { padding:44px 0 28px; }
-  .lead { color:var(--muted); margin:0; max-width:38rem; }
-  .banner { border-radius:8px; padding:.9rem 1.1rem; margin:0 0 1.5rem; font-weight:500; border:1px solid transparent; }
-  .banner.ok { background:var(--ok-bg); color:var(--ok); } .banner.warn { background:var(--warn-bg); color:var(--warn); }
-  .banner.bad { background:var(--bad-bg); color:var(--bad); }
-  .card { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:1rem 1.1rem; margin-bottom:1rem; }
-  ul.checks { list-style:none; margin:0; padding:0; }
-  ul.checks li { display:flex; justify-content:space-between; gap:1rem; padding:.7rem 0; border-top:1px solid var(--line); }
-  ul.checks li:first-child { border-top:0; }
-  .name { font-weight:500; } .sub { color:var(--muted); font-size:.875rem; }
-  .pill { font:500 .8rem "IBM Plex Mono",monospace; border-radius:999px; padding:.15rem .65rem; align-self:start; white-space:nowrap; }
-  .pill.ok { background:var(--ok-bg); color:var(--ok); } .pill.warn { background:var(--warn-bg); color:var(--warn); }
-  .pill.bad { background:var(--bad-bg); color:var(--bad); } .pill.na { background:var(--line); color:var(--muted); }
-  footer { color:var(--muted); font-size:.875rem; padding:24px 0 48px; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
   .mono { font-family:"IBM Plex Mono",monospace; }
+  .kicker { font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--primary); margin:0 0 .6rem; }
+  h1,h2,h3 { font-family:"Familjen Grotesk",sans-serif; font-weight:600; letter-spacing:-.01em; margin:0; }
+
+  header { background:var(--cream); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:12px; }
+  .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font:600 1.2rem "Familjen Grotesk",sans-serif; }
+  .brand svg { width:30px; height:30px; }
+  .brand .tag { font:600 .68rem "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--primary);
+    border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:.15rem .6rem; }
+  .cta { background:var(--primary); color:#fff; text-decoration:none; font-weight:500; font-size:.9rem; padding:.55rem 1rem; border-radius:10px; }
+  @media (prefers-color-scheme: dark) { .cta { color:#0b1317; } }
+
+  .hero { background:var(--cream); border-bottom:1px solid var(--line); }
+  .hero .wrap { display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; padding-top:56px; padding-bottom:56px; }
+  .pill-top { display:inline-flex; align-items:center; gap:.55rem; background:var(--surface); border:1px solid var(--line);
+    border-radius:999px; padding:.3rem .85rem; font-size:.85rem; font-weight:500; margin-bottom:1.4rem; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--na); flex:none; }
+  .dot.ok { background:var(--ok); } .dot.warn { background:var(--warn); } .dot.bad { background:var(--bad); }
+  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.04; margin-bottom:1rem; }
+  h1 .soft { color:var(--ink-soft); display:block; }
+  .lead { color:var(--ink-soft); max-width:34rem; margin:0; font-size:1.05rem; }
+
+  /* Ringen: hur många av kontrollerna som gick igenom. */
+  .gauge { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 22px; text-align:center;
+    box-shadow:0 18px 40px -24px rgba(16,34,42,.35); }
+  .ring { width:150px; height:150px; margin:0 auto 14px; position:relative; }
+  .ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .ring circle { fill:none; stroke-width:10; stroke-linecap:round; }
+  .ring .bg { stroke:var(--line); } .ring .fg { stroke:var(--ok); transition:stroke-dashoffset 1s ease; }
+  .ring.warn .fg { stroke:var(--warn); } .ring.bad .fg { stroke:var(--bad); } .ring.na .fg { stroke:var(--na); }
+  .ring .num { position:absolute; inset:0; display:grid; place-items:center; font:600 2.4rem "Familjen Grotesk",sans-serif; }
+  .ring .num small { font:500 .8rem "IBM Plex Mono",monospace; color:var(--muted); display:block; margin-top:-.3rem; }
+  .gauge .meta { color:var(--muted); font-size:.875rem; margin:0; }
+  .gauge .when { font:600 .95rem "IBM Plex Mono",monospace; margin:0 0 .15rem; }
+
+  /* Stjärnraden: en stjärna per kontroll, som betygen på Google. */
+  .stars { display:flex; align-items:center; gap:18px; max-width:1000px; margin:0 auto; padding:34px 20px 6px; }
+  .stars .rule { flex:1; height:1px; background:var(--line); }
+  .stars svg { width:26px; height:26px; fill:var(--na); transition:fill .4s; }
+  .stars svg.ok { fill:var(--ok); } .stars svg.warn { fill:var(--warn); } .stars svg.bad { fill:var(--bad); }
+
+  section { padding:40px 0 8px; }
+  h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); margin-bottom:.4rem; }
+  .sub-lead { color:var(--ink-soft); margin:0 0 1.6rem; max-width:34rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 14px 30px -22px rgba(16,34,42,.5); }
+  .card .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.8rem; }
+  .ico { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; background:var(--primary-soft); color:var(--primary); }
+  .ico svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .card h3 { font-size:1.1rem; margin-bottom:.15rem; }
+  .card p { margin:0; color:var(--muted); font-size:.9rem; }
+  .pill { font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:.22rem .7rem; }
+  .pill.ok { background:var(--ok-bg); color:var(--ok); } .pill.warn { background:var(--warn-bg); color:var(--warn); } .pill.bad { background:var(--bad-bg); color:var(--bad); }
+
+  .strip { display:flex; gap:3px; align-items:flex-end; height:44px; margin:18px 0 10px; }
+  .strip i { flex:1; min-width:2px; border-radius:3px; background:var(--na); height:100%; opacity:.55; }
+  .strip i.ok { background:var(--ok); opacity:1; } .strip i.warn { background:var(--warn); opacity:1; } .strip i.bad { background:var(--bad); opacity:1; }
+  .legend { display:flex; justify-content:space-between; color:var(--muted); font:500 .75rem "IBM Plex Mono",monospace; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+
+  .notice { background:var(--warn-bg); color:var(--warn); border-radius:var(--radius); padding:.9rem 1.1rem; margin-top:1.2rem; font-weight:500; }
+  .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .how .card { background:var(--cream); }
+  .how .n { font:600 .75rem "IBM Plex Mono",monospace; color:var(--primary); letter-spacing:.14em; margin-bottom:.5rem; }
+  footer { margin-top:56px; background:var(--navy); color:#c9d6d9; }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:28px; padding-bottom:28px; font-size:.9rem; }
+  footer b { color:#fff; font-family:"Familjen Grotesk",sans-serif; }
+  footer .mono { font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
+
+  @media (max-width:760px) { .hero .wrap { grid-template-columns:1fr; padding-top:36px; padding-bottom:36px; gap:28px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse::after { content:""; position:absolute; inset:-5px; border-radius:50%; border:2px solid currentColor; opacity:.0; animation:pulse 2.4s ease-out infinite; }
+    @keyframes pulse { 0% { transform:scale(.7); opacity:.55; } 100% { transform:scale(1.5); opacity:0; } }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="https://reputano.se">Reputano</a>
-  <a href="https://reputano.se">Till reputano.se →</a>
+  <a class="brand" href="https://reputano.se" aria-label="Reputano, till startsidan">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#0d7a70" fill-rule="evenodd" d="M11.5 29.3C11.5 18.9 20 12 32.2 12c12.1 0 20.3 6.9 20.3 17.3 0 10-7.9 16.6-19.3 17l-12.3 7.7 2.6-9.4c-7.4-2.6-12-8.1-12-15.3Zm20.5-9.2 3.4 6.9 7.6 1.1-5.5 5.3 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.3 7.6-1.1 3.4-6.9Z"/></svg>
+    Reputano <span class="tag">Status</span>
+  </a>
+  <a class="cta" href="https://reputano.se">Till reputano.se</a>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <p class="kicker">Systemstatus · reputano.se</p>
-  <h1 id="headline">Läser status…</h1>
-  <p class="lead">Kontrolleras automatiskt var sjätte timme utifrån: webbplatsen, appen, databasen och de schemalagda jobben.
-    Ingenting här är inskrivet för hand.</p>
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <div class="pill-top"><span class="dot" id="topdot" style="position:relative"></span><span id="toptext">Läser status…</span></div>
+    <p class="kicker">Systemstatus · reputano.se</p>
+    <h1 id="headline">Läser status…<span class="soft" id="headsoft"></span></h1>
+    <p class="lead" id="lead">Vi mäter utifrån, var sjätte timme: webbplatsen, appen, databasen, SMS-utskicken och säkerhetscertifikatet. Ingenting här är inskrivet för hand.</p>
+    <div id="banner" class="notice" role="status" hidden></div>
+  </div>
+  <aside class="gauge" aria-label="Sammanfattning">
+    <div class="ring na" id="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+      <div class="num"><div><span id="okcount">–</span><small id="oktotal">kontroller</small></div></div>
+    </div>
+    <p class="when" id="when">–</p>
+    <p class="meta">senast kontrollerat</p>
+  </aside>
 </div></section>
 
+<div class="stars" aria-hidden="true">
+  <span class="rule"></span>
+  <svg id="s0" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+  <svg id="s1" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+  <svg id="s2" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+  <svg id="s3" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+  <svg id="s4" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>
+  <span class="rule"></span>
+</div>
+
 <main class="wrap">
-  <div id="banner" class="banner warn" role="status">Läser status…</div>
   <div id="maintenance"></div>
-  <p class="kicker">Kontroller</p>
-  <h2>Det här mäts</h2>
-  <div class="card"><ul class="checks" id="checks"></ul></div>
-  <div class="card">
+  <section>
+    <p class="kicker">Kontroller</p>
+    <h2>Fem saker vi mäter</h2>
+    <p class="sub-lead">En stjärna per kontroll. Alla fem fyllda betyder att allt gick igenom vid senaste mätningen.</p>
+    <div class="grid" id="checks"></div>
+  </section>
+
+  <section>
+    <p class="kicker">De senaste 30 dagarna</p>
+    <h2>Så har det gått</h2>
+    <div class="panel">
+      <div class="strip" id="strip" aria-label="Historik, en stapel per mätning"></div>
+      <div class="legend"><span id="from">–</span><span id="count">–</span><span>nu</span></div>
+    </div>
+  </section>
+
+  <section>
     <p class="kicker">Så fungerar sidan</p>
-    <p style="margin:0">Sidan visar aldrig grönt utan en mätning bakom sig. Saknas data, eller är den äldre än två
-      kontrollintervall, står det <strong>Inaktuell data</strong>, aldrig ett gammalt "allt fungerar".
-      Här finns inga uppgifter om kliniker, patienter eller meddelanden.</p>
-  </div>
+    <h2>Aldrig grönt utan mätning</h2>
+    <p class="sub-lead">Det är regeln för hela sidan.</p>
+    <div class="how">
+      <div class="card"><div class="n">01</div><h3>Mäts utifrån</h3><p>En automatisk kontroll besöker sajten, appen och hälsokontrollen på samma sätt som en besökare, var sjätte timme.</p></div>
+      <div class="card"><div class="n">02</div><h3>Äldre än 12 timmar</h3><p>Är mätningen för gammal står det <b>Inaktuell data</b>, aldrig ett gammalt "allt fungerar".</p></div>
+      <div class="card"><div class="n">03</div><h3>Inga personuppgifter</h3><p>Här finns inget om kliniker, patienter eller meddelanden. Bara om tjänsten svarar och om jobben går i tid.</p></div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap"><span id="footer">Mäts automatiskt</span> · Reputano AB</div></footer>
+<footer><div class="wrap">
+  <div><b>Reputano</b> AB<br>Fler Google-omdömen till tandkliniker</div>
+  <div class="mono">Mäts automatiskt · <span id="footer">–</span></div>
+</div></footer>
 
 <script>
 const $ = id => document.getElementById(id);
-function row(kind, name, sub, label) {
-  const li = document.createElement('li');
-  const left = document.createElement('div');
-  const n = document.createElement('div'); n.className = 'name'; n.textContent = name;
-  const s = document.createElement('div'); s.className = 'sub'; s.textContent = sub;
-  left.append(n, s);
-  const p = document.createElement('span'); p.className = 'pill ' + kind; p.textContent = label;
-  li.append(left, p); $('checks').append(li);
-}
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const ICON = {
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  sms:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'
+};
 const up = o => o && o.http_status >= 200 && o.http_status < 400;
+const LABEL = { ok:'Fungerar', warn:'Obs', bad:'Problem' };
 
-function render(d, maint) {
+function buildChecks(d) {
+  const h = d.health || {}, t = d.tls_days_left;
+  const c = [];
+  c.push(['globe', up(d.site)?'ok':'bad', 'Webbplatsen', up(d.site) ? 'reputano.se svarar på '+d.site.ms+' ms' : 'reputano.se svarade inte', up(d.site)?'Fungerar':'Nere']);
+  c.push(['phone', up(d.app)?'ok':'bad', 'Appen', up(d.app) ? 'app.reputano.se svarar på '+d.app.ms+' ms' : 'app.reputano.se svarade inte', up(d.app)?'Fungerar':'Nere']);
+  c.push(h.ok ? ['db','ok','Databasen och jobben','Alla schemalagda jobb går i tid','Fungerar']
+    : (h.late_jobs && h.late_jobs.length) ? ['db','warn','Databasen och jobben', h.late_jobs.length+' jobb släpar','Försenat']
+    : ['db','bad','Databasen och jobben','Hälsokontrollen gav inget friskt svar','Problem']);
+  c.push(h.sms_stopped ? ['sms','warn','SMS-utskick','Nödstoppet är på: inga SMS skickas just nu','Pausat']
+    : h.ok ? ['sms','ok','SMS-utskick','Utskicken är igång','Igång'] : ['sms','warn','SMS-utskick','Kan inte bekräftas just nu','Okänt']);
+  c.push(t == null ? ['lock','bad','Säkerhetscertifikat','Kunde inte läsas','Okänt']
+    : t < 7 ? ['lock','bad','Säkerhetscertifikat','Går ut om '+t+' dagar','Förnya']
+    : t < 14 ? ['lock','warn','Säkerhetscertifikat','Går ut om '+t+' dagar','Snart']
+    : ['lock','ok','Säkerhetscertifikat','Giltigt i '+t+' dagar till','Giltigt']);
+  return c;
+}
+
+function render(d, maint, hist) {
   const ageH = (Date.now() - Date.parse(d.generated_at)) / 36e5;
   const stale = !(ageH >= 0) || ageH > 2 * (d.check_interval_hours || 6);
-  const checks = [];
-  checks.push(up(d.site) ? ['ok','Webbplatsen','reputano.se svarar ('+d.site.ms+' ms)','Fungerar']
-                         : ['bad','Webbplatsen','reputano.se svarade inte','Nere']);
-  checks.push(up(d.app) ? ['ok','Appen','app.reputano.se svarar ('+d.app.ms+' ms)','Fungerar']
-                        : ['bad','Appen','app.reputano.se svarade inte','Nere']);
-  const h = d.health || {};
-  if (h.ok) checks.push(['ok','Databasen och jobben','Alla schemalagda jobb går i tid','Fungerar']);
-  else if (h.late_jobs && h.late_jobs.length) checks.push(['warn','Databasen och jobben', h.late_jobs.length+' jobb släpar','Försenat']);
-  else checks.push(['bad','Databasen och jobben','Hälsokontrollen gav inget friskt svar','Problem']);
-  if (h.sms_stopped) checks.push(['warn','SMS-utskick','Nödstoppet är på: inga SMS skickas just nu','Pausat']);
-  else if (h.ok) checks.push(['ok','SMS-utskick','Utskicken är igång','Igång']);
-  const t = d.tls_days_left;
-  checks.push(t == null ? ['bad','Säkerhetscertifikat','Kunde inte läsas','Okänt']
-    : t < 7 ? ['bad','Säkerhetscertifikat','Går ut om '+t+' dagar','Förnya']
-    : t < 14 ? ['warn','Säkerhetscertifikat','Går ut om '+t+' dagar','Snart']
-    : ['ok','Säkerhetscertifikat','Giltigt i '+t+' dagar till','Giltigt']);
-  $('checks').replaceChildren();
-  checks.forEach(c => row(...c));
-  const bad = checks.filter(c => c[0] === 'bad').length, warn = checks.filter(c => c[0] === 'warn').length;
-  let cls, head, text;
-  if (stale) { cls='warn'; head='Inaktuell data'; text='Den senaste mätningen är äldre än två kontrollintervall. Vi vet inte läget just nu.'; }
-  else if (bad) { cls='bad'; head='Vi har problem'; text='Minst en kontroll misslyckades vid senaste mätningen.'; }
-  else if (warn) { cls='warn'; head='Delvis påverkat'; text='Något fungerar sämre än vanligt.'; }
-  else { cls='ok'; head='Allt fungerar'; text='Alla kontroller gick igenom vid senaste mätningen.'; }
-  $('headline').textContent = head;
-  $('banner').className = 'banner ' + cls; $('banner').textContent = text;
+  const checks = buildChecks(d);
+  const grid = $('checks'); grid.replaceChildren();
+  checks.forEach(([ic, kind, name, sub, label], i) => {
+    const card = el('div', 'card'), top = el('div', 'top'), ico = el('div', 'ico');
+    ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[ic] + '</svg>';
+    top.append(ico, el('span', 'pill ' + kind, label));
+    card.append(top, el('h3', '', name), el('p', '', sub)); grid.append(card);
+    $('s' + i).setAttribute('class', stale ? '' : kind);
+  });
+  const okN = checks.filter(c => c[1] === 'ok').length, bad = checks.filter(c => c[1] === 'bad').length, warn = checks.length - okN - bad;
+  const state = stale ? 'na' : bad ? 'bad' : warn ? 'warn' : 'ok';
+  const T = {
+    ok:['Allt fungerar','Alla kontroller gick igenom vid senaste mätningen.','Allt fungerar'],
+    warn:['Delvis påverkat','Något fungerar sämre än vanligt.','Delvis påverkat'],
+    bad:['Vi har problem','Minst en kontroll misslyckades vid senaste mätningen.','Vi har problem'],
+    na:['Inaktuell data','Den senaste mätningen är för gammal. Vi vet inte läget just nu.','Inaktuell data']
+  }[state];
+  $('headline').firstChild.textContent = T[0];
+  $('headsoft').textContent = state === 'ok' ? 'Vi kollar åt dig, var sjätte timme.' : '';
+  $('toptext').textContent = T[2];
+  const dot = $('topdot'); dot.className = 'dot ' + (state === 'na' ? '' : state) + (state === 'ok' ? ' pulse' : '');
+  dot.style.color = state === 'ok' ? 'var(--ok)' : '';
+  if (state !== 'ok') { $('banner').hidden = false; $('banner').textContent = T[1]; } else { $('banner').hidden = true; }
+  const ring = $('ring'); ring.className = 'ring ' + state;
+  $('okcount').textContent = stale ? '–' : okN; $('oktotal').textContent = stale ? 'inaktuell' : 'av ' + checks.length;
+  $('fg').style.strokeDashoffset = stale ? 326.7 : 326.7 * (1 - okN / checks.length);
   const when = new Date(d.generated_at);
-  $('footer').textContent = 'Senast kontrollerat ' + when.toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'});
+  $('when').textContent = when.toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'});
+  $('footer').textContent = 'senast ' + when.toLocaleTimeString('sv-SE', {timeStyle:'short'});
+
+  const strip = $('strip'); strip.replaceChildren();
+  const h = Array.isArray(hist) ? hist.slice(-120) : [];
+  for (let i = 0; i < 120 - h.length; i++) strip.append(el('i'));
+  h.forEach(x => { const b = el('i', x.s); b.title = new Date(x.t).toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'}) + ' · ' + (LABEL[x.s] || x.s); strip.append(b); });
+  $('count').textContent = h.length ? h.length + (h.length === 1 ? ' mätning' : ' mätningar') : 'inga mätningar än';
+  $('from').textContent = h.length ? new Date(h[0].t).toLocaleDateString('sv-SE', {day:'numeric', month:'short'}) : '';
+
   const upcoming = ((maint && maint.windows) || []).filter(w => Date.parse(w.end) > Date.now());
   $('maintenance').replaceChildren(...upcoming.map(w => {
-    const c = document.createElement('div'); c.className = 'card';
-    const k = document.createElement('p'); k.className = 'kicker'; k.textContent = 'Planerat underhåll';
-    const b = document.createElement('p'); b.style.margin = '0';
-    b.textContent = (w.title || 'Underhåll') + ' · ' + new Date(w.start).toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'}) +
-      ' – ' + new Date(w.end).toLocaleString('sv-SE', {timeStyle:'short'});
-    c.append(k, b); return c;
+    const n = el('div', 'notice', (w.title || 'Planerat underhåll') + ' · ' +
+      new Date(w.start).toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'}) + ' – ' + new Date(w.end).toLocaleString('sv-SE', {timeStyle:'short'}));
+    return n;
   }));
 }
-Promise.all([
-  fetch('data/status.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)),
-  fetch('data/maintenance.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([d, m]) => render(d, m)).catch(() => {
-  $('headline').textContent = 'Inaktuell data';
-  $('banner').className = 'banner warn';
-  $('banner').textContent = 'Mätningen kunde inte läsas. Vi vet inte läget just nu.';
-});
+const j = (u) => fetch(u, {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.all([fetch('data/status.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)), j('data/maintenance.json'), j('data/history.json')])
+  .then(([d, m, h]) => render(d, m, h))
+  .catch(() => {
+    $('headline').firstChild.textContent = 'Inaktuell data';
+    $('topdot').className = 'dot'; $('toptext').textContent = 'Inaktuell data';
+    $('banner').hidden = false; $('banner').textContent = 'Mätningen kunde inte läsas. Vi vet inte läget just nu.';
+  });
 </script>
 </body>
 </html>
