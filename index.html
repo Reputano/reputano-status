@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Systemstatus – Reputano</title>
+<link rel="icon" href="https://reputano.se/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff; --surface:#fff; --ink:oklch(0.2453 0.0254 227.5); --muted:oklch(0.51 0.0283 221.87);
+    --line:oklch(0.9146 0.0026 228.79); --primary:oklch(0.5223 0.0894 184.71);
+    --ok:#1e7a4d; --ok-bg:#e7f3ec; --warn:#96690f; --warn-bg:#fbf1dc; --bad:#b3261e; --bad-bg:#fbe6e4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12181b; --surface:#1a2226; --ink:#e8eef0; --muted:#9db0b6; --line:#2a363b;
+      --primary:#5fb3a8; --ok:#6fd0a0; --ok-bg:#16301f; --warn:#e8b95a; --warn-bg:#33290f; --bad:#ff8a80; --bad-bg:#3a1714; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif; }
+  a { color:var(--primary); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  header { border-bottom:1px solid var(--line); background:var(--surface); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; height:64px; gap:12px; }
+  .brand { font:600 1.25rem "Familjen Grotesk",sans-serif; text-decoration:none; color:var(--ink); }
+  .kicker { font:500 .72rem "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); margin:0 0 .5rem; }
+  h1 { font:600 clamp(1.8rem,5vw,2.8rem)/1.1 "Familjen Grotesk",sans-serif; margin:0 0 .75rem; }
+  h2 { font:600 1.2rem "Familjen Grotesk",sans-serif; margin:0 0 .75rem; }
+  .hero { padding:44px 0 28px; }
+  .lead { color:var(--muted); margin:0; max-width:38rem; }
+  .banner { border-radius:8px; padding:.9rem 1.1rem; margin:0 0 1.5rem; font-weight:500; border:1px solid transparent; }
+  .banner.ok { background:var(--ok-bg); color:var(--ok); } .banner.warn { background:var(--warn-bg); color:var(--warn); }
+  .banner.bad { background:var(--bad-bg); color:var(--bad); }
+  .card { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:1rem 1.1rem; margin-bottom:1rem; }
+  ul.checks { list-style:none; margin:0; padding:0; }
+  ul.checks li { display:flex; justify-content:space-between; gap:1rem; padding:.7rem 0; border-top:1px solid var(--line); }
+  ul.checks li:first-child { border-top:0; }
+  .name { font-weight:500; } .sub { color:var(--muted); font-size:.875rem; }
+  .pill { font:500 .8rem "IBM Plex Mono",monospace; border-radius:999px; padding:.15rem .65rem; align-self:start; white-space:nowrap; }
+  .pill.ok { background:var(--ok-bg); color:var(--ok); } .pill.warn { background:var(--warn-bg); color:var(--warn); }
+  .pill.bad { background:var(--bad-bg); color:var(--bad); } .pill.na { background:var(--line); color:var(--muted); }
+  footer { color:var(--muted); font-size:.875rem; padding:24px 0 48px; }
+  .mono { font-family:"IBM Plex Mono",monospace; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://reputano.se">Reputano</a>
+  <a href="https://reputano.se">Till reputano.se →</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker">Systemstatus · reputano.se</p>
+  <h1 id="headline">Läser status…</h1>
+  <p class="lead">Kontrolleras automatiskt var sjätte timme utifrån: webbplatsen, appen, databasen och de schemalagda jobben.
+    Ingenting här är inskrivet för hand.</p>
+</div></section>
+
+<main class="wrap">
+  <div id="banner" class="banner warn" role="status">Läser status…</div>
+  <div id="maintenance"></div>
+  <p class="kicker">Kontroller</p>
+  <h2>Det här mäts</h2>
+  <div class="card"><ul class="checks" id="checks"></ul></div>
+  <div class="card">
+    <p class="kicker">Så fungerar sidan</p>
+    <p style="margin:0">Sidan visar aldrig grönt utan en mätning bakom sig. Saknas data, eller är den äldre än två
+      kontrollintervall, står det <strong>Inaktuell data</strong>, aldrig ett gammalt "allt fungerar".
+      Här finns inga uppgifter om kliniker, patienter eller meddelanden.</p>
+  </div>
+</main>
+
+<footer><div class="wrap"><span id="footer">Mäts automatiskt</span> · Reputano AB</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function row(kind, name, sub, label) {
+  const li = document.createElement('li');
+  const left = document.createElement('div');
+  const n = document.createElement('div'); n.className = 'name'; n.textContent = name;
+  const s = document.createElement('div'); s.className = 'sub'; s.textContent = sub;
+  left.append(n, s);
+  const p = document.createElement('span'); p.className = 'pill ' + kind; p.textContent = label;
+  li.append(left, p); $('checks').append(li);
+}
+const up = o => o && o.http_status >= 200 && o.http_status < 400;
+
+function render(d, maint) {
+  const ageH = (Date.now() - Date.parse(d.generated_at)) / 36e5;
+  const stale = !(ageH >= 0) || ageH > 2 * (d.check_interval_hours || 6);
+  const checks = [];
+  checks.push(up(d.site) ? ['ok','Webbplatsen','reputano.se svarar ('+d.site.ms+' ms)','Fungerar']
+                         : ['bad','Webbplatsen','reputano.se svarade inte','Nere']);
+  checks.push(up(d.app) ? ['ok','Appen','app.reputano.se svarar ('+d.app.ms+' ms)','Fungerar']
+                        : ['bad','Appen','app.reputano.se svarade inte','Nere']);
+  const h = d.health || {};
+  if (h.ok) checks.push(['ok','Databasen och jobben','Alla schemalagda jobb går i tid','Fungerar']);
+  else if (h.late_jobs && h.late_jobs.length) checks.push(['warn','Databasen och jobben', h.late_jobs.length+' jobb släpar','Försenat']);
+  else checks.push(['bad','Databasen och jobben','Hälsokontrollen gav inget friskt svar','Problem']);
+  if (h.sms_stopped) checks.push(['warn','SMS-utskick','Nödstoppet är på: inga SMS skickas just nu','Pausat']);
+  else if (h.ok) checks.push(['ok','SMS-utskick','Utskicken är igång','Igång']);
+  const t = d.tls_days_left;
+  checks.push(t == null ? ['bad','Säkerhetscertifikat','Kunde inte läsas','Okänt']
+    : t < 7 ? ['bad','Säkerhetscertifikat','Går ut om '+t+' dagar','Förnya']
+    : t < 14 ? ['warn','Säkerhetscertifikat','Går ut om '+t+' dagar','Snart']
+    : ['ok','Säkerhetscertifikat','Giltigt i '+t+' dagar till','Giltigt']);
+  $('checks').replaceChildren();
+  checks.forEach(c => row(...c));
+  const bad = checks.filter(c => c[0] === 'bad').length, warn = checks.filter(c => c[0] === 'warn').length;
+  let cls, head, text;
+  if (stale) { cls='warn'; head='Inaktuell data'; text='Den senaste mätningen är äldre än två kontrollintervall. Vi vet inte läget just nu.'; }
+  else if (bad) { cls='bad'; head='Vi har problem'; text='Minst en kontroll misslyckades vid senaste mätningen.'; }
+  else if (warn) { cls='warn'; head='Delvis påverkat'; text='Något fungerar sämre än vanligt.'; }
+  else { cls='ok'; head='Allt fungerar'; text='Alla kontroller gick igenom vid senaste mätningen.'; }
+  $('headline').textContent = head;
+  $('banner').className = 'banner ' + cls; $('banner').textContent = text;
+  const when = new Date(d.generated_at);
+  $('footer').textContent = 'Senast kontrollerat ' + when.toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'});
+  const upcoming = ((maint && maint.windows) || []).filter(w => Date.parse(w.end) > Date.now());
+  $('maintenance').replaceChildren(...upcoming.map(w => {
+    const c = document.createElement('div'); c.className = 'card';
+    const k = document.createElement('p'); k.className = 'kicker'; k.textContent = 'Planerat underhåll';
+    const b = document.createElement('p'); b.style.margin = '0';
+    b.textContent = (w.title || 'Underhåll') + ' · ' + new Date(w.start).toLocaleString('sv-SE', {dateStyle:'medium', timeStyle:'short'}) +
+      ' – ' + new Date(w.end).toLocaleString('sv-SE', {timeStyle:'short'});
+    c.append(k, b); return c;
+  }));
+}
+Promise.all([
+  fetch('data/status.json', {cache:'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)),
+  fetch('data/maintenance.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([d, m]) => render(d, m)).catch(() => {
+  $('headline').textContent = 'Inaktuell data';
+  $('banner').className = 'banner warn';
+  $('banner').textContent = 'Mätningen kunde inte läsas. Vi vet inte läget just nu.';
+});
+</script>
+</body>
+</html>
