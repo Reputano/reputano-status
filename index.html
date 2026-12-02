@@ -10,126 +10,135 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
+  /* Samma värden som reputano.se (styles.css). Sajten har inget mörkt läge, och därför inte den här heller. */
   :root {
-    --cream:#faf8f4; --bg:#fff; --surface:#fff; --ink:#14262d; --ink-soft:#3b4f56; --muted:#5f7279;
-    --line:#e7e5df; --primary:#0d7a70; --primary-soft:#e3f1ef; --navy:#10222a;
-    --ok:#0d7a70; --ok-bg:#e3f1ef; --warn:#a56a0a; --warn-bg:#fbf0d9; --bad:#b3261e; --bad-bg:#fbe6e4;
-    --na:#d9d7d0; --radius:14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --cream:#162328; --bg:#10191d; --surface:#1a272c; --ink:#eaf1f2; --ink-soft:#c3d1d4; --muted:#93a8ad;
-      --line:#2b3b41; --primary:#4fc3b4; --primary-soft:#173a37; --navy:#0b1317;
-      --ok:#4fc3b4; --ok-bg:#173a37; --warn:#eab75a; --warn-bg:#35290f; --bad:#ff8f86; --bad-bg:#3b1815; --na:#2f4046; }
+    color-scheme: light;
+    --paper:oklch(97.96% .0057 84.57); --bg:oklch(100% 0 0); --surface:oklch(100% 0 0);
+    --ink:oklch(24.53% .0254 227.5); --body:oklch(42.32% .0293 219.39); --muted:oklch(51% .0283 221.87);
+    --line:oklch(91.46% .0026 228.79); --primary:oklch(52.23% .0894 184.71); --primary-soft:oklch(96.4% .0084 168.75);
+    --accent:oklch(92.46% .0212 178.34); --navy:oklch(24.53% .0254 227.5);
+    --ok:oklch(52.23% .0894 184.71); --ok-bg:oklch(96.4% .0084 168.75);
+    --warn:#9a6208; --warn-bg:#fbf0d9; --bad:#b3261e; --bad-bg:#fbe6e4; --na:oklch(88% .004 228); --r:.5rem;
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:var(--primary); }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+  .wrap { max-width:80rem; margin:0 auto; padding:0 20px; }
+  @media (min-width:640px) { .wrap { padding:0 24px; } } @media (min-width:1024px) { .wrap { padding:0 32px; } }
+  h1,h2,h3 { font-family:"Familjen Grotesk",sans-serif; font-weight:600; margin:0; color:var(--ink); }
+  .eyebrow { font:600 .75rem "IBM Plex Sans",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--primary); margin:0 0 .6rem; }
   .mono { font-family:"IBM Plex Mono",monospace; }
-  .kicker { font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--primary); margin:0 0 .6rem; }
-  h1,h2,h3 { font-family:"Familjen Grotesk",sans-serif; font-weight:600; letter-spacing:-.01em; margin:0; }
 
-  header { background:var(--cream); border-bottom:1px solid var(--line); }
-  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:12px; }
-  .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font:600 1.2rem "Familjen Grotesk",sans-serif; }
-  .brand svg { width:30px; height:30px; }
-  .brand .tag { font:600 .68rem "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--primary);
-    border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:.15rem .6rem; }
-  .cta { background:var(--primary); color:#fff; text-decoration:none; font-weight:500; font-size:.9rem; padding:.55rem 1rem; border-radius:10px; }
-  @media (prefers-color-scheme: dark) { .cta { color:#0b1317; } }
+  header { position:sticky; top:0; z-index:40; border-bottom:1px solid var(--line); background:color-mix(in oklab, var(--paper) 95%, transparent); backdrop-filter:blur(8px); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:4.75rem; gap:16px; }
+  .brand { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
+  .brand svg { width:40px; height:40px; flex:none; }
+  .brand span { font:600 1.4rem/1 "Familjen Grotesk",sans-serif; color:var(--ink); }
+  nav { display:none; align-items:center; gap:1.25rem; font-size:.875rem; font-weight:500; }
+  nav a { color:var(--body); text-decoration:none; transition:color .15s; } nav a:hover { color:var(--primary); }
+  @media (min-width:1024px) { nav { display:flex; } }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; height:2.5rem; padding:0 2rem; border-radius:var(--r);
+    border:1px solid var(--primary); background:var(--primary); color:oklch(98.4% .003 247.858); font-size:.875rem; font-weight:500; text-decoration:none; transition:background .15s; }
+  .btn:hover { background:color-mix(in oklab, var(--primary) 90%, transparent); }
+  .btn.ghost { background:var(--surface); color:var(--ink); border-color:var(--line); } .btn.ghost:hover { background:var(--paper); }
+  header .btn { padding:0 1.25rem; }
 
-  .hero { background:var(--cream); border-bottom:1px solid var(--line); }
-  .hero .wrap { display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; padding-top:56px; padding-bottom:56px; }
-  .pill-top { display:inline-flex; align-items:center; gap:.55rem; background:var(--surface); border:1px solid var(--line);
-    border-radius:999px; padding:.3rem .85rem; font-size:.85rem; font-weight:500; margin-bottom:1.4rem; }
-  .dot { width:9px; height:9px; border-radius:50%; background:var(--na); flex:none; }
+  .hero { background:var(--paper); overflow:hidden; }
+  .hero .wrap { display:grid; gap:48px; padding-top:56px; padding-bottom:56px; align-items:center; }
+  @media (min-width:1024px) { .hero .wrap { grid-template-columns:7fr 5fr; padding-top:88px; padding-bottom:88px; } }
+  .pill-top { display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:.375rem .75rem; font-size:.875rem; font-weight:500; }
+  .dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--na); position:relative; flex:none; }
   .dot.ok { background:var(--ok); } .dot.warn { background:var(--warn); } .dot.bad { background:var(--bad); }
-  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.04; margin-bottom:1rem; }
-  h1 .soft { color:var(--ink-soft); display:block; }
-  .lead { color:var(--ink-soft); max-width:34rem; margin:0; font-size:1.05rem; }
+  .hero .eyebrow { margin-top:1.5rem; }
+  h1 { font-size:clamp(2.25rem,5vw,3.5rem); line-height:1.05; margin-top:1.25rem; max-width:56rem; }
+  h1 .soft { display:block; color:var(--body); }
+  .lead { color:var(--body); font-size:1.125rem; line-height:2rem; max-width:42rem; margin:1.5rem 0 0; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem; }
+  .fine { margin:1rem 0 0; font-size:.8rem; font-weight:500; color:var(--ink); }
 
-  /* Ringen: hur många av kontrollerna som gick igenom. */
-  .gauge { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 22px; text-align:center;
-    box-shadow:0 18px 40px -24px rgba(16,34,42,.35); }
-  .ring { width:150px; height:150px; margin:0 auto 14px; position:relative; }
-  .ring svg { width:100%; height:100%; transform:rotate(-90deg); }
-  .ring circle { fill:none; stroke-width:10; stroke-linecap:round; }
-  .ring .bg { stroke:var(--line); } .ring .fg { stroke:var(--ok); transition:stroke-dashoffset 1s ease; }
+  /* Panelen till höger: samma sätt som fotot med svävande kort på startsidan. */
+  .stage { position:relative; min-height:440px; border-radius:var(--r); background:linear-gradient(160deg, var(--accent), var(--primary-soft) 55%, var(--paper)); border:1px solid var(--line); overflow:hidden; }
+  .stage::before { content:""; position:absolute; inset:0; background-image:radial-gradient(circle at 1px 1px, oklch(52.23% .0894 184.71 / .18) 1px, transparent 0); background-size:22px 22px; }
+  .float { position:absolute; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 18px 40px -22px oklch(24.53% .0254 227.5 / .45); padding:14px 16px; }
+  .float.a { top:22px; left:20px; right:70px; } .float.c { left:70px; right:20px; bottom:22px; }
+  .float .t { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:600; font-size:.85rem; }
+  .tagx { font:600 .62rem "IBM Plex Sans",sans-serif; letter-spacing:.12em; text-transform:uppercase; background:oklch(95% .02 70); color:oklch(45% .09 55); border-radius:6px; padding:.15rem .45rem; }
+  .ring { width:128px; height:128px; margin:0 auto; position:relative; }
+  .ring svg { width:100%; height:100%; transform:rotate(-90deg); } .ring circle { fill:none; stroke-width:10; stroke-linecap:round; }
+  .ring .bgc { stroke:var(--line); } .ring .fg { stroke:var(--ok); transition:stroke-dashoffset 1s ease; }
   .ring.warn .fg { stroke:var(--warn); } .ring.bad .fg { stroke:var(--bad); } .ring.na .fg { stroke:var(--na); }
-  .ring .num { position:absolute; inset:0; display:grid; place-items:center; font:600 2.4rem "Familjen Grotesk",sans-serif; }
-  .ring .num small { font:500 .8rem "IBM Plex Mono",monospace; color:var(--muted); display:block; margin-top:-.3rem; }
-  .gauge .meta { color:var(--muted); font-size:.875rem; margin:0; }
-  .gauge .when { font:600 .95rem "IBM Plex Mono",monospace; margin:0 0 .15rem; }
+  .ring .num { position:absolute; inset:0; display:grid; place-items:center; font:600 2.2rem "Familjen Grotesk",sans-serif; text-align:center; line-height:1; }
+  .ring .num small { display:block; font:500 .72rem "IBM Plex Mono",monospace; color:var(--muted); margin-top:.25rem; }
+  .float.b { top:50%; left:50%; transform:translate(-50%,-50%); width:210px; text-align:center; padding:18px 14px 14px; z-index:2; }
+  .float.b .when { font:600 .85rem "IBM Plex Mono",monospace; margin:.7rem 0 0; } .float.b .meta { margin:0; color:var(--muted); font-size:.8rem; }
+  .float.a p, .float.c p { margin:.35rem 0 0; color:var(--body); font-size:.8rem; line-height:1.4; }
 
-  /* Stjärnraden: en stjärna per kontroll, som betygen på Google. */
-  .stars { display:flex; align-items:center; gap:18px; max-width:1000px; margin:0 auto; padding:34px 20px 6px; }
+  .stars { display:flex; align-items:center; gap:20px; max-width:80rem; margin:0 auto; padding:40px 20px 0; }
+  @media (min-width:640px) { .stars { padding-left:24px; padding-right:24px; } } @media (min-width:1024px) { .stars { padding-left:32px; padding-right:32px; } }
   .stars .rule { flex:1; height:1px; background:var(--line); }
-  .stars svg { width:26px; height:26px; fill:var(--na); transition:fill .4s; }
-  .stars svg.ok { fill:var(--ok); } .stars svg.warn { fill:var(--warn); } .stars svg.bad { fill:var(--bad); }
+  .stars svg { width:20px; height:20px; fill:none; stroke:var(--na); stroke-width:1.6; stroke-linejoin:round; transition:all .4s; }
+  .stars svg.ok { fill:var(--ok); stroke:var(--ok); } .stars svg.warn { fill:var(--warn); stroke:var(--warn); } .stars svg.bad { fill:var(--bad); stroke:var(--bad); }
 
-  section { padding:40px 0 8px; }
-  h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); margin-bottom:.4rem; }
-  .sub-lead { color:var(--ink-soft); margin:0 0 1.6rem; max-width:34rem; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; transition:transform .2s, box-shadow .2s; }
-  .card:hover { transform:translateY(-2px); box-shadow:0 14px 30px -22px rgba(16,34,42,.5); }
-  .card .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.8rem; }
-  .ico { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; background:var(--primary-soft); color:var(--primary); }
+  section.s { padding:56px 0 8px; }
+  h2 { font-size:clamp(1.7rem,3.5vw,2.25rem); line-height:1.15; }
+  .sub-lead { color:var(--body); margin:.75rem 0 2rem; max-width:40rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; transition:box-shadow .2s, transform .2s; }
+  .card:hover { box-shadow:0 14px 30px -22px oklch(24.53% .0254 227.5 / .5); transform:translateY(-2px); }
+  .card .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+  .ico { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:var(--primary-soft); color:var(--primary); }
   .ico svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .card h3 { font-size:1.1rem; margin-bottom:.15rem; }
-  .card p { margin:0; color:var(--muted); font-size:.9rem; }
-  .pill { font:600 .72rem "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:.22rem .7rem; }
+  .card h3 { font-size:1.1rem; margin-bottom:.2rem; } .card p { margin:0; color:var(--muted); font-size:.9rem; }
+  .pill { font:600 .7rem "IBM Plex Sans",sans-serif; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:.25rem .7rem; }
   .pill.ok { background:var(--ok-bg); color:var(--ok); } .pill.warn { background:var(--warn-bg); color:var(--warn); } .pill.bad { background:var(--bad-bg); color:var(--bad); }
-
-  .strip { display:flex; gap:3px; align-items:flex-end; height:44px; margin:18px 0 10px; }
-  .strip i { flex:1; min-width:2px; border-radius:3px; background:var(--na); height:100%; opacity:.55; }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:22px; }
+  .strip { display:flex; gap:3px; height:48px; margin:0 0 12px; }
+  .strip i { flex:1; min-width:2px; border-radius:3px; background:var(--na); opacity:.6; }
   .strip i.ok { background:var(--ok); opacity:1; } .strip i.warn { background:var(--warn); opacity:1; } .strip i.bad { background:var(--bad); opacity:1; }
   .legend { display:flex; justify-content:space-between; color:var(--muted); font:500 .75rem "IBM Plex Mono",monospace; }
-  .panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
-
-  .notice { background:var(--warn-bg); color:var(--warn); border-radius:var(--radius); padding:.9rem 1.1rem; margin-top:1.2rem; font-weight:500; }
-  .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .how .card { background:var(--cream); }
-  .how .n { font:600 .75rem "IBM Plex Mono",monospace; color:var(--primary); letter-spacing:.14em; margin-bottom:.5rem; }
-  footer { margin-top:56px; background:var(--navy); color:#c9d6d9; }
-  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:28px; padding-bottom:28px; font-size:.9rem; }
-  footer b { color:#fff; font-family:"Familjen Grotesk",sans-serif; }
-  footer .mono { font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
-
-  @media (max-width:760px) { .hero .wrap { grid-template-columns:1fr; padding-top:36px; padding-bottom:36px; gap:28px; } }
+  .notice { background:var(--warn-bg); color:var(--warn); border-radius:var(--r); padding:.9rem 1.1rem; margin-top:1.5rem; font-weight:500; }
+  .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .how .card { background:var(--paper); }
+  .how .n { font:600 .75rem "IBM Plex Mono",monospace; color:var(--primary); letter-spacing:.14em; margin-bottom:.6rem; }
+  footer { margin-top:72px; background:var(--navy); color:oklch(88% .01 220); }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:32px; padding-bottom:32px; font-size:.9rem; }
+  footer b { color:#fff; font-family:"Familjen Grotesk",sans-serif; font-size:1.1rem; }
+  footer .m { font:500 .75rem "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
+  @media (max-width:1023px) { .stage { min-height:440px; } }
   @media (prefers-reduced-motion: no-preference) {
-    .pulse::after { content:""; position:absolute; inset:-5px; border-radius:50%; border:2px solid currentColor; opacity:.0; animation:pulse 2.4s ease-out infinite; }
-    @keyframes pulse { 0% { transform:scale(.7); opacity:.55; } 100% { transform:scale(1.5); opacity:0; } }
+    .dot.pulse::after { content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--ok); animation:pulse 2.4s ease-out infinite; }
+    @keyframes pulse { 0% { transform:scale(.7); opacity:.6; } 100% { transform:scale(1.7); opacity:0; } }
   }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="https://reputano.se" aria-label="Reputano, till startsidan">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#0d7a70" fill-rule="evenodd" d="M11.5 29.3C11.5 18.9 20 12 32.2 12c12.1 0 20.3 6.9 20.3 17.3 0 10-7.9 16.6-19.3 17l-12.3 7.7 2.6-9.4c-7.4-2.6-12-8.1-12-15.3Zm20.5-9.2 3.4 6.9 7.6 1.1-5.5 5.3 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.3 7.6-1.1 3.4-6.9Z"/></svg>
-    Reputano <span class="tag">Status</span>
-  </a>
-  <a class="cta" href="https://reputano.se">Till reputano.se</a>
+  <a class="brand" href="https://reputano.se" aria-label="Reputano, till startsidan"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><mask id="m" maskUnits="userSpaceOnUse" x="4" y="6" width="36" height="32"><path d="M8.5 19.3C8.5 12.7 14 8.5 22.1 8.5c8 0 13.4 4.2 13.4 10.8 0 6.4-5.2 10.6-12.9 10.8l-8.2 5.1 1.7-6.1c-4.8-1.7-7.6-5.2-7.6-9.8Z" fill="white"/><path d="M24 12.8 27.1 19.1 34 20.1 29 25 30.2 31.9 24 28.6 17.8 31.9 19 25 14 20.1 20.9 19.1 24 12.8Z" transform="translate(-0.5 -0.8) scale(0.94)" fill="black"/></mask><path d="M8.5 19.3C8.5 12.7 14 8.5 22.1 8.5c8 0 13.4 4.2 13.4 10.8 0 6.4-5.2 10.6-12.9 10.8l-8.2 5.1 1.7-6.1c-4.8-1.7-7.6-5.2-7.6-9.8Z" fill="oklch(52.23% .0894 184.71)" mask="url(#m)"/><path d="M8.5 19.3C8.5 12.7 14 8.5 22.1 8.5c8 0 13.4 4.2 13.4 10.8 0 6.4-5.2 10.6-12.9 10.8l-8.2 5.1 1.7-6.1c-4.8-1.7-7.6-5.2-7.6-9.8Z" stroke="oklch(52.23% .0894 184.71)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reputano</span></a>
+  <nav aria-label="Huvudmeny"><a href="https://reputano.se/#sa-funkar-det">Så funkar det</a><a href="https://reputano.se/om-oss">Om oss</a><a href="https://reputano.se/sakerhet">Säkerhet</a><a href="https://reputano.se/pris">Pris</a><a href="https://reputano.se/guider">Guider</a></nav>
+  <a class="btn" href="https://reputano.se">Till reputano.se</a>
 </div></header>
 
-<section class="hero" style="padding:0"><div class="wrap">
+<section class="hero"><div class="wrap">
   <div>
-    <div class="pill-top"><span class="dot" id="topdot" style="position:relative"></span><span id="toptext">Läser status…</span></div>
-    <p class="kicker">Systemstatus · reputano.se</p>
+    <div class="pill-top"><span class="dot" id="topdot"></span><span id="toptext">Läser status…</span></div>
+    <p class="eyebrow">Systemstatus</p>
     <h1 id="headline">Läser status…<span class="soft" id="headsoft"></span></h1>
-    <p class="lead" id="lead">Vi mäter utifrån, var sjätte timme: webbplatsen, appen, databasen, SMS-utskicken och säkerhetscertifikatet. Ingenting här är inskrivet för hand.</p>
+    <p class="lead">Vi mäter utifrån, var sjätte timme: webbplatsen, appen, databasen, SMS-utskicken och säkerhetscertifikatet. Ingenting här är inskrivet för hand.</p>
     <div id="banner" class="notice" role="status" hidden></div>
+    <div class="cta-row"><a class="btn" href="#kontroller">Se kontrollerna</a><a class="btn ghost" href="https://reputano.se">Till reputano.se</a></div>
+    <p class="fine">Aldrig grönt utan mätning · inga personuppgifter</p>
   </div>
-  <aside class="gauge" aria-label="Sammanfattning">
-    <div class="ring na" id="ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
-      <div class="num"><div><span id="okcount">–</span><small id="oktotal">kontroller</small></div></div>
+  <div class="stage" aria-label="Sammanfattning">
+    <div class="float a"><div class="t">Webbplatsen <span class="tagx" id="tagA">–</span></div><p id="pA">–</p></div>
+    <div class="float b">
+      <div class="ring na" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fg" id="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div class="num"><div><span id="okcount">–</span><small id="oktotal">kontroller</small></div></div></div>
+      <p class="when" id="when">–</p><p class="meta">senast kontrollerat</p>
     </div>
-    <p class="when" id="when">–</p>
-    <p class="meta">senast kontrollerat</p>
-  </aside>
+    <div class="float c"><div class="t">Appen <span class="tagx" id="tagC">–</span></div><p id="pC">–</p></div>
+  </div>
 </div></section>
 
 <div class="stars" aria-hidden="true">
@@ -142,17 +151,17 @@
   <span class="rule"></span>
 </div>
 
-<main class="wrap">
+<main class="wrap" id="kontroller">
   <div id="maintenance"></div>
-  <section>
-    <p class="kicker">Kontroller</p>
+  <section class="s">
+    <p class="eyebrow">Kontroller</p>
     <h2>Fem saker vi mäter</h2>
     <p class="sub-lead">En stjärna per kontroll. Alla fem fyllda betyder att allt gick igenom vid senaste mätningen.</p>
     <div class="grid" id="checks"></div>
   </section>
 
-  <section>
-    <p class="kicker">De senaste 30 dagarna</p>
+  <section class="s">
+    <p class="eyebrow">De senaste 30 dagarna</p>
     <h2>Så har det gått</h2>
     <div class="panel">
       <div class="strip" id="strip" aria-label="Historik, en stapel per mätning"></div>
@@ -160,8 +169,8 @@
     </div>
   </section>
 
-  <section>
-    <p class="kicker">Så fungerar sidan</p>
+  <section class="s">
+    <p class="eyebrow">Så fungerar sidan</p>
     <h2>Aldrig grönt utan mätning</h2>
     <p class="sub-lead">Det är regeln för hela sidan.</p>
     <div class="how">
@@ -174,7 +183,7 @@
 
 <footer><div class="wrap">
   <div><b>Reputano</b> AB<br>Fler Google-omdömen till tandkliniker</div>
-  <div class="mono">Mäts automatiskt · <span id="footer">–</span></div>
+  <div class="m">Mäts automatiskt · <span id="footer">–</span></div>
 </div></footer>
 
 <script>
@@ -219,6 +228,7 @@ function render(d, maint, hist) {
     card.append(top, el('h3', '', name), el('p', '', sub)); grid.append(card);
     $('s' + i).setAttribute('class', stale ? '' : kind);
   });
+  document.getElementById('tagA').textContent=up(d.site)?'Mätt':'Nere';document.getElementById('pA').textContent=up(d.site)?'reputano.se svarar på '+d.site.ms+' ms':'reputano.se svarade inte';document.getElementById('tagC').textContent=up(d.app)?'Mätt':'Nere';document.getElementById('pC').textContent=up(d.app)?'app.reputano.se svarar på '+d.app.ms+' ms':'app.reputano.se svarade inte';
   const okN = checks.filter(c => c[1] === 'ok').length, bad = checks.filter(c => c[1] === 'bad').length, warn = checks.length - okN - bad;
   const state = stale ? 'na' : bad ? 'bad' : warn ? 'warn' : 'ok';
   const T = {
@@ -231,7 +241,6 @@ function render(d, maint, hist) {
   $('headsoft').textContent = state === 'ok' ? 'Vi kollar åt dig, var sjätte timme.' : '';
   $('toptext').textContent = T[2];
   const dot = $('topdot'); dot.className = 'dot ' + (state === 'na' ? '' : state) + (state === 'ok' ? ' pulse' : '');
-  dot.style.color = state === 'ok' ? 'var(--ok)' : '';
   if (state !== 'ok') { $('banner').hidden = false; $('banner').textContent = T[1]; } else { $('banner').hidden = true; }
   const ring = $('ring'); ring.className = 'ring ' + state;
   $('okcount').textContent = stale ? '–' : okN; $('oktotal').textContent = stale ? 'inaktuell' : 'av ' + checks.length;
