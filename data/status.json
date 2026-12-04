@@ -1,24 +1,21 @@
 {
-  "generated_at": "2026-12-03T19:32:22Z",
+  "generated_at": "2026-12-04T13:27:00Z",
   "check_interval_hours": 6,
   "source": "scripts/check.py",
   "site": {
     "http_status": 200,
-    "ms": 949
+    "ms": 293
   },
   "app": {
     "http_status": 200,
-    "ms": 545
+    "ms": 488
   },
   "health": {
-    "http_status": 200,
-    "ms": 527,
-    "ok": true,
-    "status": "ok",
-    "late_jobs": [],
-    "sms_stopped": false,
-    "alarm_count": 0
+    "http_status": 504,
+    "ms": 391,
+    "ok": false,
+    "error": "svaret gick inte att läsa"
   },
-  "tls_days_left": 43,
-  "overall": "ok"
+  "tls_days_left": 42,
+  "overall": "bad"
 }
