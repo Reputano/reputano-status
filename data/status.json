@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-05T15:38:25Z",
+  "generated_at": "2026-12-06T00:06:04Z",
   "check_interval_hours": 6,
   "source": "scripts/check.py",
   "site": {
     "http_status": 200,
-    "ms": 475
+    "ms": 508
   },
   "app": {
     "http_status": 200,
-    "ms": 381
+    "ms": 424
   },
   "health": {
     "http_status": 504,
-    "ms": 408,
+    "ms": 420,
     "ok": false,
     "error": "svaret gick inte att läsa"
   },
-  "tls_days_left": 41,
+  "tls_days_left": 40,
   "overall": "bad"
 }
