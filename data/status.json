@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-06T07:34:54Z",
+  "generated_at": "2026-12-06T20:31:47Z",
   "check_interval_hours": 6,
   "source": "scripts/check.py",
   "site": {
     "http_status": 200,
-    "ms": 240
+    "ms": 264
   },
   "app": {
     "http_status": 200,
-    "ms": 567
+    "ms": 460
   },
   "health": {
     "http_status": 504,
-    "ms": 530,
+    "ms": 184,
     "ok": false,
     "error": "svaret gick inte att läsa"
   },
