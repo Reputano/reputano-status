@@ -33,8 +33,11 @@
   header { position:sticky; top:0; z-index:40; border-bottom:1px solid var(--line); background:color-mix(in oklab, var(--paper) 95%, transparent); backdrop-filter:blur(8px); }
   header .wrap { display:flex; align-items:center; justify-content:space-between; height:4.75rem; gap:16px; }
   .brand { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
-  .brand svg { width:40px; height:40px; flex:none; }
-  .brand span { font:600 1.4rem/1 "Familjen Grotesk",sans-serif; color:var(--ink); }
+  /* Samma ordbild som startsidans sidhuvud (h-8), kopierad från apps/web/public/logo.svg. */
+  .brand img { display:block; height:32px; width:auto; }
+  .actions { display:flex; align-items:center; gap:1.25rem; }
+  .login { display:none; font-size:.875rem; font-weight:500; color:var(--body); text-decoration:none; transition:color .15s; } .login:hover { color:var(--primary); }
+  @media (min-width:1024px) { .login { display:inline; } }
   nav { display:none; align-items:center; gap:1.25rem; font-size:.875rem; font-weight:500; }
   nav a { color:var(--body); text-decoration:none; transition:color .15s; } nav a:hover { color:var(--primary); }
   @media (min-width:1024px) { nav { display:flex; } }
@@ -42,7 +45,7 @@
     border:1px solid var(--primary); background:var(--primary); color:oklch(98.4% .003 247.858); font-size:.875rem; font-weight:500; text-decoration:none; transition:background .15s; }
   .btn:hover { background:color-mix(in oklab, var(--primary) 90%, transparent); }
   .btn.ghost { background:var(--surface); color:var(--ink); border-color:var(--line); } .btn.ghost:hover { background:var(--paper); }
-  header .btn { padding:0 1.25rem; }
+  header .btn { padding:0 2rem; height:2.5rem; }
 
   .hero { background:var(--paper); overflow:hidden; }
   .hero .wrap { display:grid; gap:48px; padding-top:56px; padding-bottom:56px; align-items:center; }
@@ -115,9 +118,9 @@
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="https://reputano.se" aria-label="Reputano, till startsidan"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><mask id="m" maskUnits="userSpaceOnUse" x="4" y="6" width="36" height="32"><path d="M8.5 19.3C8.5 12.7 14 8.5 22.1 8.5c8 0 13.4 4.2 13.4 10.8 0 6.4-5.2 10.6-12.9 10.8l-8.2 5.1 1.7-6.1c-4.8-1.7-7.6-5.2-7.6-9.8Z" fill="white"/><path d="M24 12.8 27.1 19.1 34 20.1 29 25 30.2 31.9 24 28.6 17.8 31.9 19 25 14 20.1 20.9 19.1 24 12.8Z" transform="translate(-0.5 -0.8) scale(0.94)" fill="black"/></mask><path d="M8.5 19.3C8.5 12.7 14 8.5 22.1 8.5c8 0 13.4 4.2 13.4 10.8 0 6.4-5.2 10.6-12.9 10.8l-8.2 5.1 1.7-6.1c-4.8-1.7-7.6-5.2-7.6-9.8Z" fill="oklch(52.23% .0894 184.71)" mask="url(#m)"/><path d="M8.5 19.3C8.5 12.7 14 8.5 22.1 8.5c8 0 13.4 4.2 13.4 10.8 0 6.4-5.2 10.6-12.9 10.8l-8.2 5.1 1.7-6.1c-4.8-1.7-7.6-5.2-7.6-9.8Z" stroke="oklch(52.23% .0894 184.71)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reputano</span></a>
+  <a class="brand" href="https://reputano.se" aria-label="Reputano, till startsidan"><img src="logo-ord.svg" alt="Reputano" height="32"></a>
   <nav aria-label="Huvudmeny"><a href="https://reputano.se/#sa-funkar-det">Så funkar det</a><a href="https://reputano.se/om-oss">Om oss</a><a href="https://reputano.se/sakerhet">Säkerhet</a><a href="https://reputano.se/pris">Pris</a><a href="https://reputano.se/guider">Guider</a></nav>
-  <a class="btn" href="https://reputano.se">Till reputano.se</a>
+  <div class="actions"><a class="login" href="https://reputano.se/logga-in">Logga in</a><a class="btn" href="https://reputano.se/#ansok">Bli pilotklinik</a></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
