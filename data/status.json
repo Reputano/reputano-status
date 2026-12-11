@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-10T22:45:48Z",
+  "generated_at": "2026-12-11T15:07:41Z",
   "check_interval_hours": 6,
   "source": "scripts/check.py",
   "site": {
     "http_status": 200,
-    "ms": 551
+    "ms": 445
   },
   "app": {
     "http_status": 200,
-    "ms": 427
+    "ms": 523
   },
   "health": {
     "http_status": 200,
-    "ms": 434,
+    "ms": 576,
     "ok": true,
     "status": "ok",
     "late_jobs": [],
