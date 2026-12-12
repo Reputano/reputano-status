@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-11T15:07:41Z",
+  "generated_at": "2026-12-12T09:35:46Z",
   "check_interval_hours": 6,
   "source": "scripts/check.py",
   "site": {
     "http_status": 200,
-    "ms": 445
+    "ms": 274
   },
   "app": {
     "http_status": 200,
-    "ms": 523
+    "ms": 515
   },
   "health": {
     "http_status": 200,
-    "ms": 576,
+    "ms": 246,
     "ok": true,
     "status": "ok",
     "late_jobs": [],
     "sms_stopped": false,
     "alarm_count": 0
   },
-  "tls_days_left": 35,
+  "tls_days_left": 34,
   "overall": "ok"
 }
